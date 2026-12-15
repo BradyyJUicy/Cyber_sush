@@ -9,6 +9,7 @@ use std::time::{Duration, Instant};
 
 
 pub struct Sushi {
+    image: StillImage,
    pub random_cook: i32,
    pub should_stop_early: bool,
         cooking: bool,
@@ -23,7 +24,9 @@ button_3: bool,
 
 impl Sushi {
     pub async fn new(x: f32, y: f32, width: f32, height: f32, image_name: &str, stretch: bool, zoom: f32) -> Sushi {
+        let mut image = StillImage::new(image_name, width, height, x, y, stretch, zoom).await;
         Sushi {
+            image,
             random_cook: rand::gen_range(1, 1),
 should_stop_early: false,
 cooking: false,
@@ -33,6 +36,15 @@ button_2: false,
 button_3: false,
 
         }
+    }
+
+
+
+    pub fn get_image(&self) -> &StillImage {
+        &self.image
+    }
+    pub fn draw(&self) {
+        self.image.draw();
     }
 
 //hello world("print");
@@ -87,6 +99,7 @@ pub fn cook_please(&mut self) {
 
         match self.random_cook {
             1 => {
+                self.image.set_image("assets/sushi_cooking_1.png");
                 if is_key_pressed(KeyCode::K){
                     self.button_1 = true;}
 
