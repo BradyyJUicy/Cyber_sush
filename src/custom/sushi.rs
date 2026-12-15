@@ -11,10 +11,13 @@ use std::time::{Duration, Instant};
 pub struct Sushi {
    pub random_cook: i32,
    pub should_stop_early: bool,
-   pub is_cooking: bool,
-    pub cook_start: Option<Instant>,
         cooking: bool,
 frame: f32,
+button_1: bool,
+button_2: bool,
+button_3: bool,
+
+
 
 }
 
@@ -23,42 +26,16 @@ impl Sushi {
         Sushi {
             random_cook: rand::gen_range(1, 1),
 should_stop_early: false,
-is_cooking: false,
-cook_start: None,
 cooking: false,
 frame: 0.0,
+button_1: false,
+button_2: false,
+button_3: false,
 
         }
     }
 
 //hello world("print");
-
-pub fn cook(&mut self) {
-
-         if  is_key_down(KeyCode::M) {
-         rand::srand(date::now() as u64);
- let start = Instant::now();
-
-  thread::sleep(Duration::from_millis(2000));
-  let elapsed: Duration = start.elapsed();
-
- match self.random_cook {
-     1 => {if is_key_pressed(KeyCode::W) == true && is_key_pressed(KeyCode::A) == true && is_key_pressed(KeyCode::L) == true    {
- println!("You cooked a sushi roll!"); 
-         println!("In milliseconds: {}", elapsed.as_millis());
-         }
-    
-     },
-     2 => {},
-     3 => {},
-     4 => {},
-     5 => {},
-     6 => {},
-     7 => {},
-      _ => println!("Invalid code"),
- }}}
- //helepoepdppdpd meeee
-
 
 // pub fn update_cooking(&mut self) {
 //         if !self.is_cooking {
@@ -96,25 +73,62 @@ pub fn cook_please(&mut self) {
     if is_key_pressed(KeyCode::Y) {
         rand::srand(date::now() as u64);
 
-        self.random_cook = rand::gen_range(1, 8);
+        self.random_cook = rand::gen_range(1, 1);
         self.should_stop_early = false;
         self.cooking = true;
         self.frame = 0.0;
+        self.button_1 = false;
+        self.button_2 = false;
+        self.button_3 = false;
     }
 
     if self.cooking == true {
-        println!("tested");
         self.frame += get_frame_time();
 
         match self.random_cook {
             1 => {
-                if is_key_pressed(KeyCode::W) {
-                    println!("You cooked a sushi roll!");
+                if is_key_pressed(KeyCode::K){
+                    self.button_1 = true;}
+
+                    if is_key_pressed(KeyCode::V){
+                    self.button_2 = true;}
+
+                    if is_key_pressed(KeyCode::H){
+                    self.button_3 = true;}
+
+                    if self.button_1 == true && self.button_2 == true && self.button_3 == true {
                     self.should_stop_early = true;
+                    println!("You cooked a sushi roll!");
                 }
             }
-            2 => {}
-            3 => {}
+            2 => {                if is_key_pressed(KeyCode::G){
+                    self.button_1 = true;}
+
+                    if is_key_pressed(KeyCode::K){
+                    self.button_2 = true;}
+
+                    if is_key_pressed(KeyCode::L){
+                    self.button_3 = true;}
+
+                    if self.button_1 == true && self.button_2 == true && self.button_3 == true {
+                    self.should_stop_early = true;
+                    println!("You cooked a sushi roll!");
+                }
+            }
+            3 => {                if is_key_pressed(KeyCode::K){
+                    self.button_1 = true;}
+
+                    if is_key_pressed(KeyCode::V){
+                    self.button_2 = true;}
+
+                    if is_key_pressed(KeyCode::H){
+                    self.button_3 = true;}
+
+                    if self.button_1 == true && self.button_2 == true && self.button_3 == true {
+                    self.should_stop_early = true;
+                    println!("You cooked a sushi roll!");
+                }
+            }
             4 => {}
             5 => {}
             6 => {}
@@ -122,8 +136,7 @@ pub fn cook_please(&mut self) {
             _ => println!("Invalid code"),
         }
 
-        if self.should_stop_early == true || self.frame >= 100000.0 {
-            println!("test");
+        if self.should_stop_early == true || self.frame >= 2.0 {
             self.cooking = false;
             self.should_stop_early = false;
         }
