@@ -50,7 +50,7 @@ get_frame_time(); // use this
 player.keypress();
 player.move_player();
 player.draw();
-        sushi_cook.draw();
+        //sushi_cook.draw();
         lbl_delivery.draw();
         lbl_delivery_rate.draw();
         sushi_cook.cook_please();
