@@ -5,7 +5,7 @@ use crate::custom::player::{self, Player};
 use crate::ui::label::Label;
 use std::{thread, time::Duration};
 
-pub async fn run() -> String {
+pub async fn run(income: f64, prestige: i32) -> (String, f64, i32) {
     
     //forgot to add sushi asset to the assets folder, so I will just use a placeholder for now
 
@@ -35,7 +35,7 @@ let target_fps = 60.0;
         delivery.update_tick(get_frame_time());
 
         if is_key_pressed(KeyCode::Space) {
-            return "lose".to_string();
+            return ("game_b".to_string(), income, prestige);
         }
     
     delivery.set_income_per_second(0.0);
