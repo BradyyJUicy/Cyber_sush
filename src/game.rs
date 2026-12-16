@@ -39,11 +39,11 @@ let target_fps = 60.0;
         }
     
     delivery.set_income_per_second(0.0);
-    lbl_delivery.set_text(&format!("Money: ${}", delivery.get_income()));
+    lbl_delivery.set_text(&format!("Money: ${:.1}", delivery.get_income()));
     delivery.set_income(delivery.get_income() + 1.0);
     delivery.set_income_per_second(delivery.get_income_per_second() + 1.0);
     delivery.time_seconds();
-    lbl_delivery_rate.set_text(&format!("Rate: ${}/s", delivery.get_income_per_second()));
+    lbl_delivery_rate.set_text(&format!("Rate: ${:.1}/s", delivery.get_income_per_second()));
 
 get_frame_time(); // use this
         
