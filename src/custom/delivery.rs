@@ -4,7 +4,7 @@ use macroquad::prelude::*;
 
 
 pub struct Delivery {
-    income: f64,
+    pub income: f64,
     pub income_per_second: f64,
     tick_timer: f32,
     tick_interval: f32,
@@ -14,7 +14,7 @@ pub struct Delivery {
 impl Delivery {
     pub async fn new(income: f64, starting_rate: f64) -> Delivery {
         Delivery {
-            income,
+            income: income,
             income_per_second: starting_rate,
             tick_timer: 0.0,
             tick_interval: 1.0, // Payout every 1.0 second

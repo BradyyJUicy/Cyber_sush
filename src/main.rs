@@ -9,6 +9,7 @@ mod utils;
 mod custom;
 
 mod game;
+mod game_b;
 mod lose;
 mod end_night;
 mod prestige;
@@ -36,22 +37,24 @@ fn window_conf() -> Conf {
 async fn main() {
     let mut current_screen = "game".to_string();
     let mut last_switch = get_time() - 0.02;
-    let income = 0;
+    let mut income = 0.0;
+    let mut prestige = 0;
 // gegeg
 
 
 
     loop {
         if get_time() - last_switch > 0.01 {
-            current_screen = match current_screen.as_str() {
-                "lose" => lose::run().await,
-                "game" => game::run().await,
-                "end_night" => end_night::run().await,
-                "login" => login::run().await,
-                "prestige" => prestige::run().await,
-                "cutscene" => cutscene::run().await,
+            (current_screen , income , prestige) = match current_screen.as_str() {
+                "lose" => lose::run(income , prestige).await,
+                "game" => game::run(income, prestige).await,
+                "game_b" => game_b::run(income, prestige).await,
+                "end_night" => end_night::run(income, prestige).await,
+                "login" => login::run(income, prestige).await,
+                "prestige" => prestige::run(income, prestige).await,
+                "cutscene" => cutscene::run(income, prestige).await,
                 "exit" => break,
-                //"prestige" => prestige::run().await,
+                //"prestige" => prestige::run(income, prestige).await,
                 _ => break,
             };
             last_switch = get_time();
