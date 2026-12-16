@@ -13,7 +13,7 @@ let mut sushi_cook = Sushi::new(50.0, 50.0, 100.0, 100.0, "assets/sushi_1.png", 
 
 let mut player = Player::new(200.0, 200.0, 50.0, 50.0, "assets/wong_takeshi_idle.png", false, 1.0).await;
 
-let mut delivery = Delivery::new(0.0, 1.0).await;
+let mut delivery = Delivery::new(income, 1.0).await;
 
 let mut lbl_delivery = Label::new(&format!("Money: ${}", delivery.get_income()), 600.0, 100.0, 30);
 
