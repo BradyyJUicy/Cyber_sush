@@ -45,6 +45,8 @@ let target_fps = 60.0;
     delivery.time_seconds();
     lbl_delivery_rate.set_text(&format!("Rate: ${:.1}/s", delivery.get_income_per_second()));
 
+    //tested this please
+
 get_frame_time(); // use this
         
 player.keypress();
