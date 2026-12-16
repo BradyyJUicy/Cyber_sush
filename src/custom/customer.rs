@@ -1,11 +1,10 @@
-
+use crate::ui::still_image::StillImage;
 use macroquad::prelude::*;
 use macroquad::time::get_frame_time;
-use crate::ui::still_image::StillImage;
 
 pub struct Customer {
     image: StillImage,
-    speed: f32, 
+    speed: f32,
     pub move_dir: Vec2,
     old_pos: Vec2,
     patience: f32,
@@ -37,7 +36,7 @@ impl Customer {
     pub fn get_y(&self) -> f32 {
         self.image.get_y()
     }
-    
+
     pub fn set_move_dir(&mut self, dir: Vec2) {
         self.move_dir = dir;
     }
@@ -67,5 +66,8 @@ impl Customer {
             seconds_elapsed -= 1.0;
             timer == 1.0;
         }
-}
+    }
+    pub fn get_patience(&self) -> f32 {
+        self.patience
+    }
 }
