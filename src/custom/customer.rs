@@ -70,4 +70,24 @@ impl Customer {
     pub fn get_patience(&self) -> f32 {
         self.patience
     }
+
+    pub fn set_patience(&mut self, new_patience: f32) {
+        self.patience = new_patience;
+    }
+
+    pub fn patience_decrease(&mut self, amount: f32) {
+        self.patience -= amount;
+    }
+
+    pub fn get_old_pos(&self) -> Vec2 {
+        self.old_pos
+    }
+
+    pub fn update_position(&mut self) {
+        self.old_pos = Vec2::new(self.image.get_x(), self.image.get_y());
+        let new_x = self.old_pos.x + self.move_dir.x * self.speed;
+        let new_y = self.old_pos.y + self.move_dir.y * self.speed;
+        self.image.set_x(new_x);
+        self.image.set_y(new_y);
+    }
 }
