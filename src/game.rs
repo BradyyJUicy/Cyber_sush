@@ -5,6 +5,7 @@ use crate::custom::delivery::Delivery;
 use crate::custom::player::{self, Player};
 use crate::ui::label::Label;
 use std::{thread, time::Duration};
+//test
 
 pub async fn run(mut income: f64, prestige: i32) -> (String, f64, i32) {
     
