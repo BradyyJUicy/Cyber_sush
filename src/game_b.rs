@@ -13,7 +13,7 @@ let mut sushi_cook = Sushi::new(50.0, 50.0, 100.0, 100.0, "assets/sushi_1.png", 
 
 let mut player = Player::new(200.0, 200.0, 50.0, 50.0, "assets/wong_takeshi_idle.png", false, 1.0).await;
 
-let mut delivery = Delivery::new(0.0, 1.0).await;
+let mut delivery = Delivery::new(income, 0.0).await;
 
 let mut lbl_delivery = Label::new(&format!("Money: ${}", delivery.get_income()), 600.0, 100.0, 30);
 
@@ -38,10 +38,10 @@ let target_fps = 60.0;
             return ("lose".to_string(), income, prestige);
         }
     
-    delivery.set_income_per_second(0.0);
+    delivery.set_income_per_second(1.0);
     lbl_delivery.set_text(&format!("Money: ${:.1}", delivery.get_income()));
-    delivery.set_income(delivery.get_income() + 1.0);
-    delivery.set_income_per_second(delivery.get_income_per_second() + 1.0);
+    delivery.set_income(delivery.get_income() + 0.0);
+    // delivery.set_income_per_second(delivery.get_income_per_second() + 0.0);
     delivery.time_seconds();
     lbl_delivery_rate.set_text(&format!("Rate: ${:.1}/s", delivery.get_income_per_second()));
 

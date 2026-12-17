@@ -1,3 +1,4 @@
+
 use macroquad::prelude::*;
 use crate::custom::sushi::Sushi;
 use crate::custom::delivery::Delivery;
@@ -5,7 +6,7 @@ use crate::custom::player::{self, Player};
 use crate::ui::label::Label;
 use std::{thread, time::Duration};
 
-pub async fn run(income: f64, prestige: i32) -> (String, f64, i32) {
+pub async fn run(mut income: f64, prestige: i32) -> (String, f64, i32) {
     
     //forgot to add sushi asset to the assets folder, so I will just use a placeholder for now
 
@@ -13,7 +14,7 @@ let mut sushi_cook = Sushi::new(50.0, 50.0, 100.0, 100.0, "assets/sushi_1.png", 
 
 let mut player = Player::new(200.0, 200.0, 50.0, 50.0, "assets/wong_takeshi_idle.png", false, 1.0).await;
 
-let mut delivery = Delivery::new(0.0, 1.0).await;
+let mut delivery = Delivery::new(income, 1.0).await;
 
 let mut lbl_delivery = Label::new(&format!("Money: ${}", delivery.get_income()), 600.0, 100.0, 30);
 
@@ -35,13 +36,13 @@ let target_fps = 60.0;
         delivery.update_tick(get_frame_time());
 
         if is_key_pressed(KeyCode::Space) {
-            return ("game_b".to_string(), income, prestige);
+            return ("game".to_string(), income, prestige);
         }
     
-    delivery.set_income_per_second(0.0);
+    delivery.set_income_per_second(1.0);
     lbl_delivery.set_text(&format!("Money: ${:.1}", delivery.get_income()));
-    delivery.set_income(delivery.get_income() + 1.0);
-    delivery.set_income_per_second(delivery.get_income_per_second() + 1.0);
+    delivery.set_income(delivery.get_income() + 0.0);
+    income = delivery.get_income();
     delivery.time_seconds();
     lbl_delivery_rate.set_text(&format!("Rate: ${:.1}/s", delivery.get_income_per_second()));
 
@@ -53,6 +54,8 @@ player.keypress();
 player.move_player();
 player.draw();
         //sushi_cook.draw();
+        println!("Income: ${:.1}", income);
+        println!("Income_del: ${:.1}", delivery.get_income());
         lbl_delivery.draw();
         lbl_delivery_rate.draw();
         sushi_cook.cook_please();
